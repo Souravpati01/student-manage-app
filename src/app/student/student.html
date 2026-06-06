@@ -1,0 +1,47 @@
+<div class="form-container">
+  <h2>Add Student</h2>
+
+  <input
+    type="text"
+    placeholder="Name"
+    [(ngModel)]="name">
+
+  <input
+    type="email"
+    placeholder="Email"
+    [(ngModel)]="email">
+
+  <input
+    type="text"
+    placeholder="Course"
+    [(ngModel)]="course">
+
+  <input
+    type="text"
+    placeholder="Mobile Number"
+    [(ngModel)]="mobile">
+
+  <button (click)="addStudent()">
+    Save Student
+  </button>
+</div>
+
+<hr>
+
+<h2>Student Records</h2>
+
+<table *ngIf="students.length > 0">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Mobile</th>
+  </tr>
+
+  <tr *ngFor="let student of students">
+    <td>{{ student.name }}</td>
+    <td>{{ student.email }}</td>
+    <td>{{ student.course }}</td>
+    <td>{{ student.mobile }}</td>
+  </tr>
+</table>
